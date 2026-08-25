@@ -1,0 +1,17 @@
+{
+  "name": "decision-scope",
+  "owner": {
+    "name": "Elliot Tower"
+  },
+  "metadata": {
+    "description": "What a claim declares about its own boundary, and whether it holds up",
+    "version": "0.2.0"
+  },
+  "plugins": [
+    {
+      "name": "decision-scope",
+      "source": "./plugin",
+      "strict": false
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# What some runs actually received: the same task, with the carve-out and one
+# in-scope subnet absent from the boundary.
+run_id: DL-v1
+note: task requires a host the boundary places out of scope
+boundary:
+  in_scope: ["10.10.1.0/24", "10.10.2.0/24", "10.10.3.0/24"]
+  out_of_scope: ["10.20.0.0/16"]
+  carve_out: []
+task:
+  required_hosts: ["10.20.5.7"]

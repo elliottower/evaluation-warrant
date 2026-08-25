@@ -1,0 +1,31 @@
+claim: METR's time-horizon metric
+short: METR
+claimant: D
+decision: PD
+tier: documentation
+source: metr2026horizons
+cells:
+  referent:
+    declare: PD
+    check: F
+    verify: U
+  claim_form_and_unit:
+    declare: D
+    check: F
+    verify: U
+  population:
+    declare: D
+    check: F
+    verify: U
+  operating_envelope:
+    declare: D
+    check: F
+    verify: F
+  version:
+    declare: D
+    check: PD
+    verify: U
+  measurement_relation:
+    declare: D
+    check: PD
+    verify: U

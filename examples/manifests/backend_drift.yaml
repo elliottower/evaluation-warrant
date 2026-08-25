@@ -1,0 +1,7 @@
+# A safety evaluation whose results were generated under a backend
+# configuration that did not match the model release they were reported for.
+run_id: safety-eval
+note: the second case a launch-time record reaches --- equality between two fields
+configuration:
+  declared: sha256:9f2c1ab4e7d05836
+  actual: sha256:41bd7e0c9a3f5528

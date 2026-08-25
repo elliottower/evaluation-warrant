@@ -1,0 +1,22 @@
+"""Exceptions raised by decision-scope.
+
+Library code raises these; only :mod:`decision_scope.cli` catches them and turns
+them into an exit code.
+"""
+from __future__ import annotations
+
+
+class DecisionScopeError(Exception):
+    """Base class for every error this package raises."""
+
+
+class CardFileError(DecisionScopeError):
+    """A scorecard file could not be read, parsed, or validated."""
+
+
+class ManifestFileError(DecisionScopeError):
+    """A run manifest could not be read, parsed, or validated."""
+
+
+class UndeclaredAddressError(DecisionScopeError):
+    """A manifest names an address or network that is not valid notation."""

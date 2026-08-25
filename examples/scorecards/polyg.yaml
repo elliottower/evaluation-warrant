@@ -1,0 +1,31 @@
+claim: Clinical use of polygenic risk scores across ancestry groups
+short: Polyg.
+claimant: D
+decision: PD
+tier: documentation
+source: martin2019prs
+cells:
+  referent:
+    declare: F
+    check: N/R
+    verify: N/R
+  claim_form_and_unit:
+    declare: D
+    check: F
+    verify: U
+  population:
+    declare: PD
+    check: F
+    verify: F
+  operating_envelope:
+    declare: PD
+    check: F
+    verify: N/A
+  version:
+    declare: D
+    check: F
+    verify: U
+  measurement_relation:
+    declare: F
+    check: N/R
+    verify: N/R

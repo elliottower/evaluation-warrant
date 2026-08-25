@@ -1,0 +1,31 @@
+claim: The February deployment determination
+short: Prep.
+claimant: F
+decision: PD
+tier: documentation
+source: openai2026gptlivecard
+cells:
+  referent:
+    declare: F
+    check: N/R
+    verify: N/R
+  claim_form_and_unit:
+    declare: D
+    check: U
+    verify: U
+  population:
+    declare: PD
+    check: N/A
+    verify: U
+  operating_envelope:
+    declare: D
+    check: U
+    verify: U
+  version:
+    declare: D
+    check: U
+    verify: U
+  measurement_relation:
+    declare: F
+    check: N/R
+    verify: N/R

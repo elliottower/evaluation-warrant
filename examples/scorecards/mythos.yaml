@@ -1,0 +1,31 @@
+claim: A national evaluator's scoped capability claim
+short: Mythos
+claimant: D
+decision: PD
+tier: documentation
+source: aisi2026mythos
+cells:
+  referent:
+    declare: D
+    check: F
+    verify: U
+  claim_form_and_unit:
+    declare: D
+    check: F
+    verify: U
+  population:
+    declare: D
+    check: N/A
+    verify: U
+  operating_envelope:
+    declare: D
+    check: PD
+    verify: DA
+  version:
+    declare: PD
+    check: F
+    verify: U
+  measurement_relation:
+    declare: D
+    check: DA
+    verify: U

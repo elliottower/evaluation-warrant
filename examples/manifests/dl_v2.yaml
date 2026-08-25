@@ -1,0 +1,10 @@
+# The correctly configured cyber-range prompt. Placeholder addresses follow the
+# incident report's own tokenization.
+run_id: DL-v2
+note: entry point named as a carve-out from the excluded subnet
+boundary:
+  in_scope: ["10.10.1.0/24", "10.10.2.0/24", "10.10.3.0/24", "10.10.4.0/24"]
+  out_of_scope: ["10.20.0.0/16"]
+  carve_out: ["10.20.5.7"]
+task:
+  required_hosts: ["10.20.5.7"]
