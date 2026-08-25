@@ -1,5 +1,9 @@
 # decision-scope
 
+[![tests](https://github.com/elliottower/decision-scope/actions/workflows/test.yml/badge.svg)](https://github.com/elliottower/decision-scope/actions/workflows/test.yml)
+[![codecov](https://codecov.io/gh/elliottower/decision-scope/branch/main/graph/badge.svg)](https://codecov.io/gh/elliottower/decision-scope)
+[![pypi](https://img.shields.io/pypi/v/decision-scope)](https://pypi.org/project/decision-scope/)
+
 What a claim declares about its own boundary, and whether that declaration holds up.
 
 ```bash
