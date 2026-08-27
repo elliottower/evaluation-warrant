@@ -14,7 +14,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      - run: uv run --python ${{ matrix.python-version }} --with pytest python -m pytest tests/ -q
+      # The Inspect gate and its tests need the optional dependency and an
+      # async plugin; without them the suite errors at collection.
+      - run: >
+          uv run --python ${{ matrix.python-version }}
+          --with inspect-ai --with pytest --with pytest-asyncio
+          python -m pytest tests/ -q
 
   coverage:
     runs-on: ubuntu-latest
@@ -23,7 +28,8 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - name: Run tests with coverage
         run: >
-          uv run --with pytest --with pytest-cov python -m pytest tests/
+          uv run --with inspect-ai --with pytest --with pytest-asyncio --with pytest-cov
+          python -m pytest tests/
           --cov=decision_licensing --cov-report=xml --cov-report=term
       - uses: codecov/codecov-action@v5
         with:
