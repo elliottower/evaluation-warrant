@@ -1,7 +1,6 @@
 # decision-licensing
 
 [![tests](https://github.com/elliottower/decision-licensing/actions/workflows/test.yml/badge.svg)](https://github.com/elliottower/decision-licensing/actions/workflows/test.yml)
-[![codecov](https://codecov.io/gh/elliottower/decision-licensing/branch/main/graph/badge.svg)](https://codecov.io/gh/elliottower/decision-licensing)
 [![pypi](https://img.shields.io/pypi/v/decision-licensing)](https://pypi.org/project/decision-licensing/)
 
 What a claim declares about its own boundary, and whether that declaration holds up.
