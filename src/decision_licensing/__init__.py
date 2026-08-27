@@ -8,6 +8,8 @@ operations each, and recomputes what the record settles.
 """
 from __future__ import annotations
 
+import importlib.metadata as _metadata
+
 from .check import Finding, check_configuration, check_host, check_manifest, satisfiable, unchecked
 from .errors import (
     CardFileError,
@@ -29,7 +31,9 @@ from .models import (
 from .render import matrix
 from .score import audit, totals
 
-__version__ = "0.2.0"
+# Read from the installed distribution so the version lives in pyproject.toml
+# alone. Hardcoding it here let 0.3.0 ship reporting 0.2.0.
+__version__ = _metadata.version("decision-licensing")
 
 __all__ = [
     "Boundary",
