@@ -1,6 +1,6 @@
 [project]
 name = "decision-licensing"
-version = "0.3.0"
+version = "0.1.0"
 description = "What a claim declares about its own boundary, and whether it holds up"
 readme = "README.md"
 requires-python = ">=3.10"
