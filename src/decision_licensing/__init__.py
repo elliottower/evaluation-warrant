@@ -1,4 +1,4 @@
-"""decision-scope: what a claim declares about its own boundary, and whether it holds up.
+"""decision-licensing: what a claim declares about its own boundary, and whether it holds up.
 
 Two operations over a scope declaration.  Before a run, ``check`` compares a
 declared boundary against the task the run was given, which is a containment
@@ -11,7 +11,7 @@ from __future__ import annotations
 from .check import Finding, check_configuration, check_host, check_manifest, satisfiable, unchecked
 from .errors import (
     CardFileError,
-    DecisionScopeError,
+    DecisionLicensingError,
     ManifestFileError,
     UndeclaredAddressError,
 )
@@ -37,7 +37,7 @@ __all__ = [
     "Cell",
     "Configuration",
     "DIMENSIONS",
-    "DecisionScopeError",
+    "DecisionLicensingError",
     "Finding",
     "LICENSE_FIELDS",
     "Manifest",

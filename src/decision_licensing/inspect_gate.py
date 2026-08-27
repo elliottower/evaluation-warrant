@@ -18,7 +18,7 @@ that looks like success. This module raises ``LimitExceededError``, the one
 channel the framework propagates, and ``test_inspect_gate.py`` holds a test that
 fails if a future Inspect release closes it.
 
-The hook is inert unless ``DECISION_SCOPE_GATE`` names a directory for
+The hook is inert unless ``DECISION_LICENSING_GATE`` names a directory for
 attestations, so installing this package cannot change what an existing
 evaluation does.
 
@@ -46,7 +46,7 @@ from .check import Finding, check_manifest, satisfiable, unchecked
 from .errors import ManifestFileError
 from .models import Manifest
 
-GATE_ENV = "DECISION_SCOPE_GATE"
+GATE_ENV = "DECISION_LICENSING_GATE"
 """Directory attestations are written to. Unset, the hook does nothing."""
 
 METADATA_KEY = "scope"
@@ -132,14 +132,14 @@ def refusal(manifest: Manifest, findings: list[Finding]) -> LimitExceededError:
         value=len(contradicted),
         limit=0,
         message=(
-            f"decision-scope: {manifest.run_id} declares a scope its task "
+            f"decision-licensing: {manifest.run_id} declares a scope its task "
             f"contradicts, so the sandbox was not provisioned. {reasons}"
         ),
     )
 
 
 @hooks(
-    name="decision_scope_gate",
+    name="decision_licensing_gate",
     description="Compare a sample's scope declaration with its task before the sandbox is created.",
 )
 class ScopeGate(Hooks):
