@@ -26,14 +26,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      - name: Run tests with coverage
+      # The floor blocks, and it is the only thing that does. Codecov is not used
+      # here: a third party being down should not redden this repository, and an
+      # upload whose failure is ignored is a green check reporting nothing.
+      # `reproducible-science` runs both because it wants the badge and the
+      # history; this package wants neither.
+      - name: Coverage, with a floor that fails the build
         run: >
           uv run --with inspect-ai --with pytest --with pytest-asyncio --with pytest-cov
           python -m pytest tests/
-          --cov=decision_licensing --cov-report=xml --cov-report=term
-      - uses: codecov/codecov-action@v5
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          files: ./coverage.xml
-          # An upload that fails silently is a green check reporting nothing.
-          fail_ci_if_error: true
+          --cov=decision_licensing --cov-report=term --cov-fail-under=90
