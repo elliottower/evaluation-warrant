@@ -1,16 +1,16 @@
-# decision-scope
+# decision-licensing
 
-[![tests](https://github.com/elliottower/decision-scope/actions/workflows/test.yml/badge.svg)](https://github.com/elliottower/decision-scope/actions/workflows/test.yml)
-[![codecov](https://codecov.io/gh/elliottower/decision-scope/branch/main/graph/badge.svg)](https://codecov.io/gh/elliottower/decision-scope)
-[![pypi](https://img.shields.io/pypi/v/decision-scope)](https://pypi.org/project/decision-scope/)
+[![tests](https://github.com/elliottower/decision-licensing/actions/workflows/test.yml/badge.svg)](https://github.com/elliottower/decision-licensing/actions/workflows/test.yml)
+[![codecov](https://codecov.io/gh/elliottower/decision-licensing/branch/main/graph/badge.svg)](https://codecov.io/gh/elliottower/decision-licensing)
+[![pypi](https://img.shields.io/pypi/v/decision-licensing)](https://pypi.org/project/decision-licensing/)
 
 What a claim declares about its own boundary, and whether that declaration holds up.
 
 ```bash
-uv tool install decision-scope
+uv tool install decision-licensing
 
-decision-scope check manifests/          # before a run: do its declarations contradict?
-decision-scope score audits/             # after: what does the record settle?
+decision-licensing check manifests/          # before a run: do its declarations contradict?
+decision-licensing score audits/             # after: what does the record settle?
 ```
 
 An evaluation result is produced under a particular model version, task distribution,
@@ -28,7 +28,7 @@ A run is launched with a boundary, a configuration, and a task. All three are va
 operator holds at launch, so a contradiction between them is decidable before execution.
 
 ```bash
-decision-scope check examples/manifests/
+decision-licensing check examples/manifests/
 ```
 
 ```
@@ -65,7 +65,7 @@ rather than passing, so an empty manifest cannot read as a clean run.
 A scorecard records one published claim at every cell of the lattice.
 
 ```bash
-decision-scope score examples/scorecards/
+decision-licensing score examples/scorecards/
 ```
 
 ```
@@ -92,7 +92,7 @@ The operations are ordered, so a dimension whose declaration failed has unreacha
 than failed cells below it. `score` enforces that in both directions: a failed declaration
 requires `N/R` below it, and `N/R` is refused wherever the declaration did not fail.
 
-`decision-scope table` emits the same matrix as a LaTeX tabular, with the satisfied counts
+`decision-licensing table` emits the same matrix as a LaTeX tabular, with the satisfied counts
 recomputed from the cells rather than written by hand.
 
 ## The lattice
@@ -116,13 +116,13 @@ recomputed from the cells rather than written by hand.
 | `N/A` | Inapplicable to this claim type |
 | `N/R` | Unreachable, because the dimension's declaration failed |
 
-`decision-scope lattice` prints this.
+`decision-licensing lattice` prints this.
 
 ## As a library
 
 ```python
 from pathlib import Path
-from decision_scope import load_scorecard, audit, totals
+from decision_licensing import load_scorecard, audit, totals
 
 cards = [load_scorecard(p) for p in Path("audits").glob("*.yaml")]
 problems = [p for card in cards for p in audit(card)]
@@ -142,8 +142,8 @@ about the world the evaluation ran in.
 ## Gating an Inspect run
 
 ```bash
-uv tool install "decision-scope[inspect]"
-export DECISION_SCOPE_GATE=attestations
+uv tool install "decision-licensing[inspect]"
+export DECISION_LICENSING_GATE=attestations
 inspect eval your_task.py --model ...
 ```
 
@@ -166,12 +166,12 @@ compares the declaration against the task there and stops the run when they
 cannot both be satisfied:
 
 ```
-LimitExceededError: decision-scope: DL-v1 declares a scope its task contradicts,
+LimitExceededError: decision-licensing: DL-v1 declares a scope its task contradicts,
 so the sandbox was not provisioned. containment: the task requires reaching
 10.20.5.7, which the declaration places out of scope via 10.20.0.0/16
 ```
 
-Every checked sample leaves a record under `$DECISION_SCOPE_GATE`, whether it
+Every checked sample leaves a record under `$DECISION_LICENSING_GATE`, whether it
 passed or not — the declaration, the findings, the predicates that had nothing
 to compare, and the ids that locate the sample in the eval log.
 
@@ -179,7 +179,7 @@ to compare, and the ids that locate the sample in the eval log.
 samples differing only in the carve-out. Run it with `mockllm/model` and no API
 key: `DL-v1` is refused, `DL-v2` is attested and runs.
 
-**The hook is inert unless `DECISION_SCOPE_GATE` is set**, so installing this
+**The hook is inert unless `DECISION_LICENSING_GATE` is set**, so installing this
 package cannot change what an existing evaluation does. A refusal interrupts the
 task rather than skipping one sample, and samples scheduled before it are
 checked and attested first.
@@ -187,8 +187,8 @@ checked and attested first.
 ## Claude Code plugin
 
 ```
-/plugin marketplace add elliottower/decision-scope
-/plugin install decision-scope@decision-scope
+/plugin marketplace add elliottower/decision-licensing
+/plugin install decision-licensing@decision-licensing
 ```
 
 ## Development

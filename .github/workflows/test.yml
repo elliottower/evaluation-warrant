@@ -24,7 +24,7 @@ jobs:
       - name: Run tests with coverage
         run: >
           uv run --with pytest --with pytest-cov python -m pytest tests/
-          --cov=decision_scope --cov-report=xml --cov-report=term
+          --cov=decision_licensing --cov-report=xml --cov-report=term
       - uses: codecov/codecov-action@v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}

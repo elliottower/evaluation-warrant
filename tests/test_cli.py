@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from decision_scope.cli import main
+from decision_licensing.cli import main
 
 MANIFESTS = Path(__file__).resolve().parent.parent / "examples" / "manifests"
 

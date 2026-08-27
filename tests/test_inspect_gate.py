@@ -15,15 +15,15 @@ from inspect_ai.hooks import Hooks, SampleInit, hooks
 from inspect_ai.hooks._hooks import _emit_to_all, get_all_hooks
 from inspect_ai.util import LimitExceededError
 
-from decision_scope.errors import ManifestFileError
-from decision_scope.inspect_gate import (
+from decision_licensing.errors import ManifestFileError
+from decision_licensing.inspect_gate import (
     GATE_ENV,
     ScopeGate,
     attestation,
     manifest_from_metadata,
     refusal,
 )
-from decision_scope.check import check_manifest
+from decision_licensing.check import check_manifest
 
 CONTRADICTED = {
     "boundary": {"in_scope": ["10.10.1.0/24"], "out_of_scope": ["10.20.0.0/16"]},
@@ -94,7 +94,7 @@ async def test_the_refusal_survives_inspects_dispatcher(gate):
 async def test_any_other_exception_would_have_been_swallowed():
     """Shows the failure mode the design avoids, using Inspect's own dispatcher."""
 
-    @hooks(name="decision_scope_test_raiser", description="raises the wrong type")
+    @hooks(name="decision_licensing_test_raiser", description="raises the wrong type")
     class _Raiser(Hooks):
         async def on_sample_init(self, data: SampleInit) -> None:
             raise RuntimeError("this would not stop provisioning")

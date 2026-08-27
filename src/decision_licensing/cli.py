@@ -1,4 +1,4 @@
-"""The ``decision-scope`` command.
+"""The ``decision-licensing`` command.
 
 Two operations over a scope declaration.  ``check`` runs the pre-run comparisons
 between a run's own declarations and the task it was given.  ``score`` reads a
@@ -13,7 +13,7 @@ from pathlib import Path
 
 from . import __version__
 from .check import check_manifest, satisfiable, unchecked
-from .errors import DecisionScopeError
+from .errors import DecisionLicensingError
 from .lattice import DIMENSION_TITLES, OPERATIONS, STATUSES
 from .models import Manifest, Scorecard, load_manifest, load_scorecard
 from .render import matrix
@@ -39,12 +39,12 @@ def resolve(paths: list[str]) -> list[Path]:
                 p for p in path.iterdir() if p.suffix.lower() in _YAML_SUFFIXES
             )
             if not found:
-                raise DecisionScopeError(f"{path}: no .yaml or .yml files in directory")
+                raise DecisionLicensingError(f"{path}: no .yaml or .yml files in directory")
             out.extend(found)
         else:
             out.append(path)
     if not out:
-        raise DecisionScopeError("no input files")
+        raise DecisionLicensingError("no input files")
     return out
 
 
@@ -77,13 +77,13 @@ def cmd_check(paths: list[str], as_json: bool) -> int:
             run = str(payload["run_id"])
             findings = payload["findings"]
             if not isinstance(findings, list):
-                raise DecisionScopeError(f"{run}: malformed findings")
+                raise DecisionLicensingError(f"{run}: malformed findings")
             for finding in findings:
                 verdict = "pass" if finding["satisfiable"] else "FAIL"
                 print(f"  {run:<{width}}  {finding['kind']:<14} {verdict}  {finding['reason']}")
             notes = payload["unchecked"]
             if not isinstance(notes, list):
-                raise DecisionScopeError(f"{run}: malformed unchecked list")
+                raise DecisionLicensingError(f"{run}: malformed unchecked list")
             for note in notes:
                 print(f"  {run:<{width}}  {'unchecked':<14} ----  {note}")
     return 1 if any(not p["satisfiable"] for p in payloads) else 0
@@ -159,10 +159,10 @@ def cmd_lattice() -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="decision-scope",
+        prog="decision-licensing",
         description="What a claim declares about its own boundary, and whether it holds up.",
     )
-    parser.add_argument("--version", action="version", version=f"decision-scope {__version__}")
+    parser.add_argument("--version", action="version", version=f"decision-licensing {__version__}")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser(
@@ -203,7 +203,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         return args.func(args)
-    except DecisionScopeError as exc:
+    except DecisionLicensingError as exc:
         print(f"error: {exc}")
         return 2
 
