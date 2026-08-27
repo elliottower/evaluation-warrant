@@ -6,3 +6,6 @@ __pycache__/
 build/
 uv.lock
 dist/
+.venv-gate/
+.DS_Store
+.coverage

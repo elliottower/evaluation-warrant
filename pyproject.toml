@@ -9,8 +9,17 @@ authors = [{ name = "Elliot Tower", email = "elliot@elliottower.ai" }]
 keywords = ["audit", "evaluation", "validity", "scope", "evidence"]
 dependencies = ["pydantic>=2.0", "PyYAML>=6.0"]
 
+[project.optional-dependencies]
+inspect = ["inspect-ai>=0.3.260"]
+
 [project.scripts]
 decision-scope = "decision_scope.cli:main"
+
+# Inspect loads extensions from this group. The module registers a hook that
+# reports itself disabled unless DECISION_SCOPE_GATE is set, so installing this
+# package cannot change what an existing evaluation does.
+[project.entry-points.inspect_ai]
+decision_scope = "decision_scope.inspect_gate"
 
 [project.urls]
 Homepage = "https://github.com/elliottower/decision-scope"
@@ -21,3 +30,7 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/decision_scope"]
+
+[tool.pytest.ini_options]
+# The Inspect hook is async, and its tests drive Inspect's own dispatcher.
+asyncio_mode = "auto"
