@@ -1,6 +1,6 @@
-"""Exceptions raised by decision-scope.
+"""Exceptions raised by evaluation-warrant.
 
-Library code raises these; only :mod:`decision_scope.cli` catches them and turns
+Library code raises these; only :mod:`evaluation_warrant.cli` catches them and turns
 them into an exit code.
 """
 from __future__ import annotations

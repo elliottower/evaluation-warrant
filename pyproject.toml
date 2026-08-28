@@ -1,5 +1,5 @@
 [project]
-name = "decision-scope"
+name = "evaluation-warrant"
 version = "0.1.0"
 description = "What a claim declares about its own boundary, and whether it holds up"
 readme = "README.md"
@@ -13,23 +13,23 @@ dependencies = ["pydantic>=2.0", "PyYAML>=6.0"]
 inspect = ["inspect-ai>=0.3.260"]
 
 [project.scripts]
-decision-scope = "decision_scope.cli:main"
+evaluation-warrant = "evaluation_warrant.cli:main"
 
 # Inspect loads extensions from this group. The module registers a hook that
-# reports itself disabled unless DECISION_SCOPE_GATE is set, so installing this
+# reports itself disabled unless EVALUATION_WARRANT_GATE is set, so installing this
 # package cannot change what an existing evaluation does.
 [project.entry-points.inspect_ai]
-decision_scope = "decision_scope.inspect_gate"
+evaluation_warrant = "evaluation_warrant.inspect_gate"
 
 [project.urls]
-Homepage = "https://github.com/elliottower/decision-scope"
+Homepage = "https://github.com/elliottower/evaluation-warrant"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/decision_scope"]
+packages = ["src/evaluation_warrant"]
 
 [tool.pytest.ini_options]
 # The Inspect hook is async, and its tests drive Inspect's own dispatcher.

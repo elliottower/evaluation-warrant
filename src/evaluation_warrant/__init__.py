@@ -1,4 +1,4 @@
-"""decision-scope: what a claim declares about its own boundary, and whether it holds up.
+"""evaluation-warrant: what a claim declares about its own boundary, and whether it holds up.
 
 Two operations over a scope declaration.  Before a run, ``check`` compares a
 declared boundary against the task the run was given, which is a containment
@@ -33,7 +33,7 @@ from .score import audit, totals
 
 # Read from the installed distribution so the version lives in pyproject.toml
 # alone. Hardcoding it here let 0.3.0 ship reporting 0.2.0.
-__version__ = _metadata.version("decision-scope")
+__version__ = _metadata.version("evaluation-warrant")
 
 __all__ = [
     "Boundary",

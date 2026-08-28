@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from decision_scope import (
+from evaluation_warrant import (
     Boundary,
     Configuration,
     Manifest,

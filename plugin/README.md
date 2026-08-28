@@ -1,11 +1,11 @@
-# decision-scope (Claude Code plugin)
+# evaluation-warrant (Claude Code plugin)
 
-Wraps the [`decision-scope`](https://github.com/elliottower/decision-scope) CLI.
+Wraps the [`evaluation-warrant`](https://github.com/elliottower/evaluation-warrant) CLI.
 
 ```
-/plugin marketplace add elliottower/decision-scope
-/plugin install decision-scope@decision-scope
+/plugin marketplace add elliottower/evaluation-warrant
+/plugin install evaluation-warrant@evaluation-warrant
 ```
 
 The skill covers when to check a run before launching it, how to read the exit codes, and
-what the check cannot detect. Install the CLI it drives with `uv tool install decision-scope`.
+what the check cannot detect. Install the CLI it drives with `uv tool install evaluation-warrant`.
