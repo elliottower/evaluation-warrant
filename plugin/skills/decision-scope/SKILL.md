@@ -1,9 +1,9 @@
 ---
-name: decision-scope
-description: Check that an evaluation's own declarations do not contradict each other before it runs, and score what a published claim declares about the conditions it holds under. Use when launching an agent in a bounded environment, when reporting a result under a stated configuration, when auditing an evaluation record, or when asked whether a claim licenses the decision being made with it. Requires the `decision-scope` CLI (`uv tool install decision-scope`).
+name: evaluation-warrant
+description: Check that an evaluation's own declarations do not contradict each other before it runs, and score what a published claim declares about the conditions it holds under. Use when launching an agent in a bounded environment, when reporting a result under a stated configuration, when auditing an evaluation record, or when asked whether a claim licenses the decision being made with it. Requires the `evaluation-warrant` CLI (`uv tool install evaluation-warrant`).
 ---
 
-# decision-scope
+# evaluation-warrant
 
 An evaluation result carries conditions. This checks that the conditions are stated, that
 they agree with the artifacts that produced the result, and that they hold where the result
@@ -26,10 +26,10 @@ recover the run that should not have started.
 ## Commands
 
 ```bash
-decision-scope check <manifest.yaml>   # before a run: do its declarations contradict?
-decision-scope score <card.yaml>       # after: what does the record settle?
-decision-scope table <card.yaml>       # the scorecard matrix, as a LaTeX tabular
-decision-scope lattice                 # the dimensions, operations and statuses
+evaluation-warrant check <manifest.yaml>   # before a run: do its declarations contradict?
+evaluation-warrant score <card.yaml>       # after: what does the record settle?
+evaluation-warrant table <card.yaml>       # the scorecard matrix, as a LaTeX tabular
+evaluation-warrant lattice                 # the dimensions, operations and statuses
 ```
 
 `check` and `score` take a directory as well as files, and both accept `--json`.
@@ -39,7 +39,7 @@ decision-scope lattice                 # the dimensions, operations and statuses
 1. **Write the manifest from the values the harness already holds** — the boundary handed to
    the model, the configuration provisioned, the hosts the task requires. Do not compose it
    by hand from the task description; a manifest transcribed from prose records the prose.
-2. **`decision-scope check` before the sandbox is provisioned.** Inspect fires a hook that
+2. **`evaluation-warrant check` before the sandbox is provisioned.** Inspect fires a hook that
    runs "before sandbox environments are created" and can gate provisioning; that is where
    this belongs.
 3. **Treat exit 1 as a launch failure**, not a warning to note and proceed past.
@@ -98,7 +98,7 @@ reliably makes by hand.
 - Before publishing a result under a stated model or backend configuration
 - When auditing an evaluation record, a system card, or a safety report
 - When a result produced in one setting is about to be cited in another
-- In CI, as `decision-scope check manifests/`
+- In CI, as `evaluation-warrant check manifests/`
 
 ## Non-obvious behavior
 

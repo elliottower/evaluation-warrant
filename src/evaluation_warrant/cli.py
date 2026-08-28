@@ -1,4 +1,4 @@
-"""The ``decision-scope`` command.
+"""The ``evaluation-warrant`` command.
 
 Two operations over a scope declaration.  ``check`` runs the pre-run comparisons
 between a run's own declarations and the task it was given.  ``score`` reads a
@@ -159,10 +159,10 @@ def cmd_lattice() -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="decision-scope",
+        prog="evaluation-warrant",
         description="What a claim declares about its own boundary, and whether it holds up.",
     )
-    parser.add_argument("--version", action="version", version=f"decision-scope {__version__}")
+    parser.add_argument("--version", action="version", version=f"evaluation-warrant {__version__}")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser(

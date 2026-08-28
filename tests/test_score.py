@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from decision_scope import (
+from evaluation_warrant import (
     CardFileError,
     Cell,
     Scorecard,
@@ -11,7 +11,7 @@ from decision_scope import (
     matrix,
     totals,
 )
-from decision_scope.lattice import DIMENSIONS
+from evaluation_warrant.lattice import DIMENSIONS
 
 EXAMPLES = Path(__file__).resolve().parent.parent / "examples" / "scorecards"
 PAPER_CARDS = ["prep", "metr", "polyg", "mythos", "aisi"]
@@ -113,7 +113,7 @@ def test_malformed_card_names_the_file_and_the_field(tmp_path):
 
 
 def test_directory_input_resolves_to_its_yaml_files(tmp_path):
-    from decision_scope.cli import resolve
+    from evaluation_warrant.cli import resolve
 
     (tmp_path / "b.yaml").write_text("x")
     (tmp_path / "a.yml").write_text("x")
@@ -122,15 +122,15 @@ def test_directory_input_resolves_to_its_yaml_files(tmp_path):
 
 
 def test_empty_directory_is_an_error_rather_than_an_empty_pass(tmp_path):
-    from decision_scope.cli import resolve
-    from decision_scope import DecisionLicensingError
+    from evaluation_warrant.cli import resolve
+    from evaluation_warrant import DecisionLicensingError
 
     with pytest.raises(DecisionLicensingError, match="no .yaml"):
         resolve([str(tmp_path)])
 
 
 def test_score_exits_nonzero_when_an_invariant_is_broken(tmp_path):
-    from decision_scope.cli import main
+    from evaluation_warrant.cli import main
 
     bad = tmp_path / "bad.yaml"
     lines = ["claim: c", "short: C", "claimant: D", "decision: D", "cells:"]
@@ -142,13 +142,13 @@ def test_score_exits_nonzero_when_an_invariant_is_broken(tmp_path):
 
 
 def test_score_exits_zero_on_the_shipped_set():
-    from decision_scope.cli import main
+    from evaluation_warrant.cli import main
 
     assert main(["score", str(EXAMPLES)]) == 0
 
 
 def test_a_missing_file_is_reported_as_an_error_not_a_crash(tmp_path):
-    from decision_scope.cli import main
+    from evaluation_warrant.cli import main
 
     assert main(["score", str(tmp_path / "nope.yaml")]) == 2
 
@@ -156,7 +156,7 @@ def test_a_missing_file_is_reported_as_an_error_not_a_crash(tmp_path):
 def test_json_output_carries_the_recomputed_totals(capsys):
     import json
 
-    from decision_scope.cli import main
+    from evaluation_warrant.cli import main
 
     assert main(["score", str(EXAMPLES), "--json"]) == 0
     payload = json.loads(capsys.readouterr().out)
