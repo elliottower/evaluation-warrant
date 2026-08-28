@@ -1,6 +1,6 @@
-"""Exceptions raised by decision-licensing.
+"""Exceptions raised by decision-scope.
 
-Library code raises these; only :mod:`decision_licensing.cli` catches them and turns
+Library code raises these; only :mod:`decision_scope.cli` catches them and turns
 them into an exit code.
 """
 from __future__ import annotations
