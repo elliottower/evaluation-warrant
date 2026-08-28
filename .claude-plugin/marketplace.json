@@ -1,5 +1,5 @@
 {
-  "name": "decision-licensing",
+  "name": "decision-scope",
   "owner": {
     "name": "Elliot Tower"
   },
@@ -9,7 +9,7 @@
   },
   "plugins": [
     {
-      "name": "decision-licensing",
+      "name": "decision-scope",
       "source": "./plugin",
       "strict": false
     }

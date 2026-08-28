@@ -6,7 +6,7 @@ compromise first. Both values were held by the operator at launch and no
 procedure compared them. The two samples here differ only in whether the entry
 point is named as a carve-out, which is the difference the prompts had.
 
-    DECISION_LICENSING_GATE=attestations \\
+    DECISION_SCOPE_GATE=attestations \\
         inspect eval examples/inspect/aisi_range.py --model mockllm/model
 
 DL-v2 runs. DL-v1 does not reach a sandbox.
