@@ -20,8 +20,11 @@ def matrix(cards: list[Scorecard]) -> str:
 
     lines = [rf"\begin{{tabular}}{{{colspec}}}", r"\toprule"]
     lines.append(
-        r"& \multicolumn{%d}{c}{\textbf{Declaration}} && \multicolumn{%d}{c}{\textbf{Check}} "
-        r"&& \multicolumn{%d}{c}{\textbf{Verification}} \\" % (n, n, n)
+        # The third column measures transport -- a measurement in the context of use. It does
+        # not measure realization, which asks whether the run happened under the conditions it
+        # declared; published records cannot answer that, so nothing here scores it.
+        r"& \multicolumn{%d}{c}{\textbf{Declaration}} && \multicolumn{%d}{c}{\textbf{Consistency}} "
+        r"&& \multicolumn{%d}{c}{\textbf{Transport}} \\" % (n, n, n)
     )
     lines.append(
         rf"\cmidrule{{2-{n + 1}}}\cmidrule{{{n + 3}-{2 * n + 2}}}"
