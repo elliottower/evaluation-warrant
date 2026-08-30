@@ -6,7 +6,7 @@ it.
 """
 from __future__ import annotations
 
-from .lattice import DIMENSIONS, DIMENSION_TITLES, LICENSE_FIELDS, OPERATIONS
+from .lattice import DIMENSION_IDS, DIMENSIONS, DIMENSION_TITLES, LICENSE_FIELDS, OPERATIONS
 from .models import Scorecard
 from .score import totals
 
@@ -34,10 +34,10 @@ def matrix(cards: list[Scorecard]) -> str:
     lines.append(r"\midrule")
 
     for dim in DIMENSIONS:
-        row = [DIMENSION_TITLES[dim]]
+        row = [f"{DIMENSION_IDS[dim]} {DIMENSION_TITLES[dim]}"]
         for op in OPERATIONS:
             row.append(" & ".join(getattr(c.cells[dim], op) for c in cards))
-        lines.append(f"{row[0]:<20}& " + " && ".join(row[1:]) + r" \\")
+        lines.append(f"{row[0]:<24}& " + " && ".join(row[1:]) + r" \\")
 
     lines.append(r"\midrule")
     sat = " && ".join(
