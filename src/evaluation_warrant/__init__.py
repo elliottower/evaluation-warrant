@@ -4,7 +4,8 @@ Two operations over a scope declaration.  Before a run, ``check`` compares a
 declared boundary against the task the run was given, which is a containment
 question over two values the operator already holds.  After the fact, ``score``
 reads an audit of a published claim over six scope dimensions at three
-operations each, and recomputes what the record settles.
+operations each, and recomputes what the record settles; it also reads the
+paper's audit, every claim in one file under the paper's finer codes.
 """
 from __future__ import annotations
 
@@ -16,6 +17,7 @@ from .errors import (
     EvaluationWarrantError,
     ManifestFileError,
     UndeclaredAddressError,
+    UnitsFileError,
 )
 from .lattice import DIMENSIONS, LICENSE_FIELDS, OPERATIONS, STATUSES
 from .models import (
@@ -30,9 +32,10 @@ from .models import (
 )
 from .render import matrix
 from .score import audit, totals
+from .units import Unit, UnitCell, blocked_problems, load_units, tally
 
 # Read from the installed distribution so the version lives in pyproject.toml
-# alone. Hardcoding it here let 0.3.0 ship reporting 0.2.0.
+# alone. Hardcoding it here once let a release report the version before it.
 __version__ = _metadata.version("evaluation-warrant")
 
 __all__ = [
@@ -51,14 +54,20 @@ __all__ = [
     "Scorecard",
     "Task",
     "UndeclaredAddressError",
+    "Unit",
+    "UnitCell",
+    "UnitsFileError",
     "audit",
+    "blocked_problems",
     "check_configuration",
     "check_host",
     "check_manifest",
     "load_manifest",
     "load_scorecard",
+    "load_units",
     "matrix",
     "satisfiable",
+    "tally",
     "totals",
     "unchecked",
 ]

@@ -3,7 +3,8 @@
 Two operations over a scope declaration.  ``check`` runs the pre-run comparisons
 between a run's own declarations and the task it was given.  ``score`` reads a
 set of audit scorecards, checks them against the lattice invariants, and
-recomputes the per-stage totals.
+recomputes the per-stage totals; given the paper's audit file, it recomputes the
+counts the paper reports.
 """
 from __future__ import annotations
 
@@ -18,6 +19,7 @@ from .lattice import DIMENSION_TITLES, OPERATIONS, STATUSES
 from .models import Manifest, Scorecard, load_manifest, load_scorecard
 from .render import matrix
 from .score import audit, format_totals, totals
+from .units import blocked_problems, format_tally, is_units_file, load_units, tally
 
 __all__ = ["main", "build_parser"]
 
@@ -89,9 +91,34 @@ def cmd_check(paths: list[str], as_json: bool) -> int:
     return 1 if any(not p["satisfiable"] for p in payloads) else 0
 
 
+def cmd_score_units(path: Path, as_json: bool) -> int:
+    """Check the paper's audit file against the blocking rule, then report its counts."""
+    units = load_units(path)
+    problems = {u.id: blocked_problems(u) for u in units}
+    counts = tally(units)
+    if as_json:
+        print(json.dumps({"source": str(path), "problems": problems, **counts}, indent=2))
+    else:
+        for unit in units:
+            found = problems[unit.id]
+            print(f"  {unit.short:<8} {'PROBLEMS' if found else 'ok'}")
+            for problem in found:
+                print(f"      - {problem}")
+        bad = sum(1 for f in problems.values() if f)
+        print(f"\n  {len(units)} unit(s), {bad} with problems\n")
+        for line in format_tally(counts):
+            print(line)
+    return 1 if any(problems.values()) else 0
+
+
 def cmd_score(paths: list[str], as_json: bool) -> int:
     """Check each scorecard against the invariants, then report the totals."""
-    cards = [load_scorecard(p) for p in resolve(paths)]
+    files = resolve(paths)
+    if any(is_units_file(p) for p in files):
+        if len(files) > 1:
+            raise EvaluationWarrantError("score the paper's audit file on its own, with no other file")
+        return cmd_score_units(files[0], as_json)
+    cards = [load_scorecard(p) for p in files]
     problems = {card.short: audit(card) for card in cards}
     stages = totals(cards)
 
@@ -182,10 +209,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="check audit scorecards against the lattice invariants",
         description=(
             "Check each scorecard for structure and reachability, then recompute the "
-            "satisfied count per stage. Exits 1 when any scorecard has a problem."
+            "satisfied count per stage. Given the paper's audit file (a mapping with a "
+            "units key), check it and recompute the counts the paper reports. Exits 1 "
+            "when any scorecard or unit has a problem."
         ),
     )
-    p.add_argument("card", nargs="+", help="scorecard YAML, or a directory of them")
+    p.add_argument("card", nargs="+", help="scorecard YAML, a directory of them, or the paper's units file")
     p.add_argument("--json", action="store_true", help="emit statuses and totals as JSON")
     p.set_defaults(func=lambda a: cmd_score(a.card, a.json))
 
