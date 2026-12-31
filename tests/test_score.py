@@ -123,9 +123,9 @@ def test_directory_input_resolves_to_its_yaml_files(tmp_path):
 
 def test_empty_directory_is_an_error_rather_than_an_empty_pass(tmp_path):
     from evaluation_warrant.cli import resolve
-    from evaluation_warrant import DecisionLicensingError
+    from evaluation_warrant import EvaluationWarrantError
 
-    with pytest.raises(DecisionLicensingError, match="no .yaml"):
+    with pytest.raises(EvaluationWarrantError, match="no .yaml"):
         resolve([str(tmp_path)])
 
 

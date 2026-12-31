@@ -6,17 +6,17 @@ them into an exit code.
 from __future__ import annotations
 
 
-class DecisionLicensingError(Exception):
+class EvaluationWarrantError(Exception):
     """Base class for every error this package raises."""
 
 
-class CardFileError(DecisionLicensingError):
+class CardFileError(EvaluationWarrantError):
     """A scorecard file could not be read, parsed, or validated."""
 
 
-class ManifestFileError(DecisionLicensingError):
+class ManifestFileError(EvaluationWarrantError):
     """A run manifest could not be read, parsed, or validated."""
 
 
-class UndeclaredAddressError(DecisionLicensingError):
+class UndeclaredAddressError(EvaluationWarrantError):
     """A manifest names an address or network that is not valid notation."""

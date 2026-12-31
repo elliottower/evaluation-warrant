@@ -13,7 +13,7 @@ from pathlib import Path
 
 from . import __version__
 from .check import check_manifest, satisfiable, unchecked
-from .errors import DecisionLicensingError
+from .errors import EvaluationWarrantError
 from .lattice import DIMENSION_TITLES, OPERATIONS, STATUSES
 from .models import Manifest, Scorecard, load_manifest, load_scorecard
 from .render import matrix
@@ -39,12 +39,12 @@ def resolve(paths: list[str]) -> list[Path]:
                 p for p in path.iterdir() if p.suffix.lower() in _YAML_SUFFIXES
             )
             if not found:
-                raise DecisionLicensingError(f"{path}: no .yaml or .yml files in directory")
+                raise EvaluationWarrantError(f"{path}: no .yaml or .yml files in directory")
             out.extend(found)
         else:
             out.append(path)
     if not out:
-        raise DecisionLicensingError("no input files")
+        raise EvaluationWarrantError("no input files")
     return out
 
 
@@ -77,13 +77,13 @@ def cmd_check(paths: list[str], as_json: bool) -> int:
             run = str(payload["run_id"])
             findings = payload["findings"]
             if not isinstance(findings, list):
-                raise DecisionLicensingError(f"{run}: malformed findings")
+                raise EvaluationWarrantError(f"{run}: malformed findings")
             for finding in findings:
                 verdict = "pass" if finding["satisfiable"] else "FAIL"
                 print(f"  {run:<{width}}  {finding['kind']:<14} {verdict}  {finding['reason']}")
             notes = payload["unchecked"]
             if not isinstance(notes, list):
-                raise DecisionLicensingError(f"{run}: malformed unchecked list")
+                raise EvaluationWarrantError(f"{run}: malformed unchecked list")
             for note in notes:
                 print(f"  {run:<{width}}  {'unchecked':<14} ----  {note}")
     return 1 if any(not p["satisfiable"] for p in payloads) else 0
@@ -203,7 +203,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         return args.func(args)
-    except DecisionLicensingError as exc:
+    except EvaluationWarrantError as exc:
         print(f"error: {exc}")
         return 2
 

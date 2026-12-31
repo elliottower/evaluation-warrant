@@ -13,7 +13,7 @@ import importlib.metadata as _metadata
 from .check import Finding, check_configuration, check_host, check_manifest, satisfiable, unchecked
 from .errors import (
     CardFileError,
-    DecisionLicensingError,
+    EvaluationWarrantError,
     ManifestFileError,
     UndeclaredAddressError,
 )
@@ -41,7 +41,7 @@ __all__ = [
     "Cell",
     "Configuration",
     "DIMENSIONS",
-    "DecisionLicensingError",
+    "EvaluationWarrantError",
     "Finding",
     "LICENSE_FIELDS",
     "Manifest",
