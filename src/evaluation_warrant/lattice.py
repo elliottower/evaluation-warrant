@@ -37,6 +37,18 @@ DIMENSION_TITLES: Final[dict[str, str]] = {
 }
 """Display names, as the dimensions are titled in a report."""
 
+DIMENSION_IDS: Final[dict[str, str]] = {
+    "referent": "S1",
+    "claim_form_and_unit": "S2",
+    "population": "S3",
+    "operating_envelope": "S4",
+    "version": "S5",
+    "measurement_relation": "S6",
+}
+"""Short identifiers, so a report can name a dimension in running prose and a reader can
+carry it between a table and the sentence discussing it. S for scope; the letter does not
+collide with any status code."""
+
 OPERATIONS: Final[tuple[str, ...]] = ("declare", "check", "verify")
 """The three operations over each dimension, in dependency order."""
 

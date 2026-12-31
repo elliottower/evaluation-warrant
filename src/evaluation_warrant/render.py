@@ -6,7 +6,7 @@ it.
 """
 from __future__ import annotations
 
-from .lattice import DIMENSIONS, DIMENSION_TITLES, LICENSE_FIELDS, OPERATIONS
+from .lattice import DIMENSION_IDS, DIMENSIONS, DIMENSION_TITLES, LICENSE_FIELDS, OPERATIONS
 from .models import Scorecard
 from .score import totals
 
@@ -20,8 +20,11 @@ def matrix(cards: list[Scorecard]) -> str:
 
     lines = [rf"\begin{{tabular}}{{{colspec}}}", r"\toprule"]
     lines.append(
-        r"& \multicolumn{%d}{c}{\textbf{Declaration}} && \multicolumn{%d}{c}{\textbf{Check}} "
-        r"&& \multicolumn{%d}{c}{\textbf{Verification}} \\" % (n, n, n)
+        # The third column measures transport -- a measurement in the context of use. It does
+        # not measure realization, which asks whether the run happened under the conditions it
+        # declared; published records cannot answer that, so nothing here scores it.
+        r"& \multicolumn{%d}{c}{\textbf{Declaration}} && \multicolumn{%d}{c}{\textbf{Consistency}} "
+        r"&& \multicolumn{%d}{c}{\textbf{Transport}} \\" % (n, n, n)
     )
     lines.append(
         rf"\cmidrule{{2-{n + 1}}}\cmidrule{{{n + 3}-{2 * n + 2}}}"
@@ -31,10 +34,10 @@ def matrix(cards: list[Scorecard]) -> str:
     lines.append(r"\midrule")
 
     for dim in DIMENSIONS:
-        row = [DIMENSION_TITLES[dim]]
+        row = [f"{DIMENSION_IDS[dim]} {DIMENSION_TITLES[dim]}"]
         for op in OPERATIONS:
             row.append(" & ".join(getattr(c.cells[dim], op) for c in cards))
-        lines.append(f"{row[0]:<20}& " + " && ".join(row[1:]) + r" \\")
+        lines.append(f"{row[0]:<24}& " + " && ".join(row[1:]) + r" \\")
 
     lines.append(r"\midrule")
     sat = " && ".join(
