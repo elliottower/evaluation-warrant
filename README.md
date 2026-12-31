@@ -1,12 +1,11 @@
 # evaluation-warrant
 
 [![tests](https://github.com/elliottower/evaluation-warrant/actions/workflows/test.yml/badge.svg)](https://github.com/elliottower/evaluation-warrant/actions/workflows/test.yml)
-[![pypi](https://img.shields.io/pypi/v/evaluation-warrant)](https://pypi.org/project/evaluation-warrant/)
 
 What a claim declares about its own boundary, and whether that declaration holds up.
 
 ```bash
-uv tool install evaluation-warrant
+uv tool install git+https://github.com/elliottower/evaluation-warrant
 
 evaluation-warrant check manifests/          # before a run: do its declarations contradict?
 evaluation-warrant score audits/             # after: what does the record settle?
@@ -94,6 +93,17 @@ requires `N/R` below it, and `N/R` is refused wherever the declaration did not f
 `evaluation-warrant table` emits the same matrix as a LaTeX tabular, with the satisfied counts
 recomputed from the cells rather than written by hand.
 
+## The paper's audit
+
+The audit the paper reports is `scorecards/v9/units.yaml`: five claims, six dimensions, and for
+each cell its code and the passage it rests on. `tools/render_v9.py` checks the codes and writes
+the paper's tables and every count in its prose to `paper/tex/generated_v9/`, with the totals in
+`scorecards/v9/totals.json`. Change a code and rerun it to see how the counts move.
+
+```bash
+uv run --no-project --with pyyaml python tools/render_v9.py
+```
+
 ## The lattice
 
 | Dimension | The condition it states |
@@ -141,7 +151,7 @@ about the world the evaluation ran in.
 ## Gating an Inspect run
 
 ```bash
-uv tool install "evaluation-warrant[inspect]"
+uv tool install "evaluation-warrant[inspect] @ git+https://github.com/elliottower/evaluation-warrant"
 export EVALUATION_WARRANT_GATE=attestations
 inspect eval your_task.py --model ...
 ```

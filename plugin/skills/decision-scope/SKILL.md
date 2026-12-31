@@ -1,6 +1,6 @@
 ---
 name: evaluation-warrant
-description: Check that an evaluation's own declarations do not contradict each other before it runs, and score what a published claim declares about the conditions it holds under. Use when launching an agent in a bounded environment, when reporting a result under a stated configuration, when auditing an evaluation record, or when asked whether a claim licenses the decision being made with it. Requires the `evaluation-warrant` CLI (`uv tool install evaluation-warrant`).
+description: Check that an evaluation's own declarations do not contradict each other before it runs, and score what a published claim declares about the conditions it holds under. Use when launching an agent in a bounded environment, when reporting a result under a stated configuration, when auditing an evaluation record, or when asked whether a claim licenses the decision being made with it. Requires the `evaluation-warrant` CLI (`uv tool install git+https://github.com/elliottower/evaluation-warrant`).
 ---
 
 # evaluation-warrant
