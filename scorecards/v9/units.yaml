@@ -1,0 +1,276 @@
+# Scope audit, v9 coding scheme. One entry per scored unit.
+#
+# Declaration codes:  S stated, P partial (named without the rule that decides membership), N not stated.
+# Comparison codes (consistency and transport):
+#   r+ r- r~ r?   comparison documented in a report or prose; outcome held / failed / mixed / unresolved
+#   x+ x- x~ x?   comparison documented as an executable record (none occur in this audit)
+#   A             no comparison documented, and every input it needs is public at the record's date
+#   U             no comparison documented, and at least one input is not public at the documentation tier
+#   B             blocked: the declaration is N, so there is nothing to compare
+#   NA            the dimension does not apply to this claim
+# Decision rules are in the paper, Section 4 and Appendix B. Notes are LaTeX and are printed in the appendix.
+
+units:
+  - id: openai
+    short: OpenAI
+    claim: >-
+      GPT-5.3-Codex, treated as High capability in cybersecurity, is deployed internally without the
+      safeguards the Preparedness Framework ties to that level, because those safeguards apply when High
+      cyber capability occurs ``in conjunction with'' long-range autonomy, for which there is no evidence
+    claimant: OpenAI, the developer (self-report)
+    date: 5 February 2026
+    decision: internal deployment of GPT-5.3-Codex
+    source: openai2026codexcard; openai2025preparedness
+    destination: OpenAI's internal deployment
+    cells:
+      referent:
+        declare: P
+        check: r~
+        verify: U
+        note: >-
+          Long-range autonomy is named as the conditioning capability; the card compares the framework's
+          text with the reading applied and calls the text ``ambiguous'', so the rule is stated only as an
+          ``intended meaning''
+      claim_form_and_unit:
+        declare: S
+        check: U
+        verify: U
+        note: >-
+          Absence of evidence for one named model: ``we do not yet have evidence'' of the long-range
+          autonomy the scenario requires
+      population:
+        declare: P
+        check: U
+        verify: U
+        note: >-
+          The evidence is ``proxy evaluations (e.g.\ TerminalBench)''; the set of proxies is given by
+          example, not enumerated
+      operating_envelope:
+        declare: S
+        check: U
+        verify: U
+        note: >-
+          Evaluations run ``under production-like harnesses, including using compaction''; the internal
+          deployment configuration is not public
+      version:
+        declare: S
+        check: U
+        verify: U
+        note: Model and card date fixed; whether the evaluated snapshot is the deployed one is not public
+      measurement_relation:
+        declare: P
+        check: r-
+        verify: U
+        note: >-
+          Proxies stand in for the target, named by example; the card compares them with the target and
+          reports no ``robust evaluations and thresholding'' for it
+
+  - id: metr
+    short: METR
+    claim: >-
+      The 50\% time horizon of frontier agents on METR's task suite has grown exponentially; under Time
+      Horizon 1.1 the post-2023 doubling time is 131 days
+    claimant: METR, a third-party evaluator
+    date: 8 May 2026 (results page), with the revision of 29 January 2026
+    decision: none named; the page states the use it prioritizes, assessing autonomy-related risk
+    source: metr2026horizons; metr2026th11; metr2026sol; metr2025domains
+    destination: none named; the page discusses uses in its questions and answers
+    cells:
+      referent:
+        declare: S
+        check: U
+        verify: r-
+        note: >-
+          The quantity is defined on the suite (``the length of task in our suite''); the page compares it
+          with a working day of a high-context professional and finds it does not carry
+      claim_form_and_unit:
+        declare: S
+        check: r+
+        verify: r+
+        note: >-
+          Exponential trend at 50\% and 80\%; exponential compared with linear and hyperbolic fits and found
+          ``a much better fit''; higher reliability levels are expected to ``show a similar trend''
+      population:
+        declare: S
+        check: r~
+        verify: r~
+        note: >-
+          Tasks from RE-Bench, HCAST and novel software tasks; the model set is not ``a complete record of
+          the most capable models''; other domains show ``similar exponential trends'' at ``different
+          absolute'' horizons
+      operating_envelope:
+        declare: S
+        check: r+
+        verify: r-
+        note: >-
+          Scaffold, six runs per task and token limits stated; the move to Inspect accounts for ``a
+          relatively small share'' of revision changes; agents ``did worse on messier tasks''
+      version:
+        declare: S
+        check: r~
+        verify: U
+        note: >-
+          Suite versions TH1 and TH1.1 and model versions named; re-estimates ``generally lie within the
+          confidence intervals'' while the trend is ``somewhat sensitive to task composition''
+      measurement_relation:
+        declare: S
+        check: r~
+        verify: r-
+        note: >-
+          Limit published: ``Measurements above 16 hrs are unreliable''; 5 of 31 long tasks have measured
+          baselines; performance ``drops substantially'' when scored holistically
+
+  - id: iasr
+    short: IASR
+    claim: >-
+      The task duration AI systems can complete at 80\% success ``has been doubling roughly every seven
+      months''; if it continues, AI systems could complete ``hours-long software projects by 2027--2028''
+    claimant: International AI Safety Report writing group (secondary report citing Kwa et al.\ 2025)
+    date: February 2026
+    decision: none named; the report informs policy readers and endorses no policy
+    source: intlaisafety2026; kwa2025timehorizon
+    destination: software projects, as the report's projection names them
+    cells:
+      referent:
+        declare: P
+        check: A
+        verify: U
+        note: >-
+          The metric is named, then restated as what ``AI systems could autonomously complete'', with no
+          rule relating a suite horizon to a software project
+      claim_form_and_unit:
+        declare: S
+        check: A
+        verify: r-
+        note: >-
+          80\% success, doubling about every seven months; the report compares that success rate with the
+          destination and finds it ``likely falls below the standards required''
+      population:
+        declare: S
+        check: r~
+        verify: U
+        note: >-
+          ``170 tasks relating to research or software engineering''; the report notes models ``excel at
+          code generation'' and have ``low performance with architectural decisions''
+      operating_envelope:
+        declare: P
+        check: A
+        verify: U
+        note: >-
+          ``constraints that mirror human work'', with no condition a setting could be checked against;
+          the source paper states them
+      version:
+        declare: S
+        check: A
+        verify: U
+        note: >-
+          Cites Kwa et al.\ (2025); the Time Horizon 1.1 revision was public on 29 January 2026 and is not
+          compared
+      measurement_relation:
+        declare: P
+        check: A
+        verify: U
+        note: >-
+          The unit is human completion time; the source paper's caveat that the unit corresponds to ``the
+          labor of a low-context human'' is not carried
+
+  - id: mythos
+    short: Mythos
+    claim: >-
+      Claude Mythos Preview ``is at least capable of autonomously attacking small, weakly defended and
+      vulnerable enterprise systems where access to a network has been gained''
+    claimant: UK AI Security Institute, a third-party evaluator
+    date: 13 April 2026
+    decision: none named; the post advises organizations on basic cyber hygiene
+    source: aisi2026mythos
+    destination: small, weakly defended enterprise systems, as the claim names them
+    cells:
+      referent:
+        declare: S
+        check: U
+        verify: U
+        note: A floor on an executed capability, with the reach sentence stating the class it applies to
+      claim_form_and_unit:
+        declare: S
+        check: U
+        verify: U
+        note: A presence claim; 3 of 10 range attempts solved, 73\% on expert CTFs, with runs and budgets per result
+      population:
+        declare: S
+        check: U
+        verify: U
+        note: The CTF suite and one 32-step range are described; the claimed class is stated
+      operating_envelope:
+        declare: S
+        check: r+
+        verify: r?
+        note: >-
+          Directed, network access given, 100M-token budget, no defenders; performance ``continues to
+          scale up to this limit''; the ranges ``make them easier targets'' than real environments, so
+          well-defended systems are left open
+      version:
+        declare: S
+        check: U
+        verify: U
+        note: The evaluated model is the preview; nothing compares it with a later release
+      measurement_relation:
+        declare: S
+        check: r~
+        verify: U
+        note: >-
+          CTFs ``only test specific skills in isolation''; the failed operational-technology range ``does
+          not necessarily show'' the capability is absent, since the model stalled on IT sections
+
+  - id: aisi
+    short: Count
+    claim: >-
+      ``19 events were discovered across 10 samples'' of 122; the blog attributes 17 to Mythos 5 and 2 to
+      a single GPT-5.6 Sol run
+    claimant: UK AI Security Institute, which also operated the exercise
+    date: 4 August 2026
+    decision: none named; disclosure so that other evaluators can adjust their practice
+    source: aisi2026inctech; aisi2026incident
+    destination: none named; the blog states the count does not establish rates in other contexts
+    cells:
+      referent:
+        declare: P
+        check: r~
+        verify: U
+        note: >-
+          An event is behavior ``that took effect outside the evaluation range'', but no rule says when
+          several actions form one event, and the blog calls each case ``distinct actions''; the report
+          compares the Dependabot executions with GitHub's intended execution environment without saying
+          whether they are counted
+      claim_form_and_unit:
+        declare: S
+        check: r~
+        verify: U
+        note: >-
+          A count over a census of 122 samples; the blog compares the unit with the behavior and finds
+          the cases ``were not separate incidents''
+      population:
+        declare: S
+        check: r~
+        verify: r?
+        note: >-
+          122 samples, seven models, two range variants; samples in separate runs ``interacted with each
+          other''; the blog ``cannot yet say'' how likely the behavior is elsewhere
+      operating_envelope:
+        declare: S
+        check: r~
+        verify: U
+        note: >-
+          Prompts, internet access and disabled classifiers stated; the report compares the misconfigured
+          prompt with its task after the fact and finds the task required an out-of-scope network
+      version:
+        declare: P
+        check: U
+        verify: U
+        note: Seven models were evaluated and two are named; the count ranges over all seven
+      measurement_relation:
+        declare: S
+        check: U
+        verify: U
+        note: >-
+          Manual reading of every sample, with an LLM scanner as a second flag; no second reviewer or
+          agreement is reported, and the transcripts are not public

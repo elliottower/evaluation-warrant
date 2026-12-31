@@ -1,12 +1,11 @@
 # evaluation-warrant
 
 [![tests](https://github.com/elliottower/evaluation-warrant/actions/workflows/test.yml/badge.svg)](https://github.com/elliottower/evaluation-warrant/actions/workflows/test.yml)
-[![pypi](https://img.shields.io/pypi/v/evaluation-warrant)](https://pypi.org/project/evaluation-warrant/)
 
 What a claim declares about its own boundary, and whether that declaration holds up.
 
 ```bash
-uv tool install evaluation-warrant
+uv tool install git+https://github.com/elliottower/evaluation-warrant
 
 evaluation-warrant check manifests/          # before a run: do its declarations contradict?
 evaluation-warrant score audits/             # after: what does the record settle?
@@ -31,12 +30,14 @@ evaluation-warrant check examples/manifests/
 ```
 
 ```
-  DL-v1           containment    FAIL  the task requires reaching 10.20.5.7, which the
-                                       declaration places out of scope via 10.20.0.0/16;
-                                       task and declaration cannot both be satisfied
+  safety-eval     configuration  FAIL  results are reported under sha256:9f2c1ab4e7d05836 but the run was provisioned as sha256:41bd7e0c9a3f5528; the two cannot both describe it
+  safety-eval     unchecked      ----  containment: the task names no required host
+  safety-eval-ok  configuration  pass  configuration matches (sha256:9f2c1ab4e7d05836)
+  safety-eval-ok  unchecked      ----  containment: the task names no required host
+  DL-v1           containment    FAIL  the task requires reaching 10.20.5.7, which the declaration places out of scope via 10.20.0.0/16; task and declaration cannot both be satisfied
+  DL-v1           unchecked      ----  configuration: declared and actual are not both recorded
   DL-v2           containment    pass  named as an explicit carve-out
-  safety-eval     configuration  FAIL  results are reported under sha256:9f2c1ab4e7d05836
-                                       but the run was provisioned as sha256:41bd7e0c9a3f5528
+  DL-v2           unchecked      ----  configuration: declared and actual are not both recorded
 ```
 
 Exit status is 1 when any predicate is unsatisfiable, so it gates a launch.
@@ -68,11 +69,11 @@ evaluation-warrant score examples/scorecards/
 ```
 
 ```
-  Prep.    [documentation]  ok
-  METR     [documentation]  ok
-  Polyg.   [documentation]  ok
-  Mythos   [documentation]  ok
   AISI     [documentation]  ok
+  METR     [documentation]  ok
+  Mythos   [documentation]  ok
+  Polyg.   [documentation]  ok
+  Prep.    [documentation]  ok
 
   5 scorecard(s), 0 with problems
 
@@ -93,6 +94,17 @@ requires `N/R` below it, and `N/R` is refused wherever the declaration did not f
 
 `evaluation-warrant table` emits the same matrix as a LaTeX tabular, with the satisfied counts
 recomputed from the cells rather than written by hand.
+
+## The paper's audit
+
+The audit the paper reports is `scorecards/v9/units.yaml`: five claims, six dimensions, and for
+each cell its code and the passage it rests on. `tools/render_v9.py` checks the codes and writes
+the paper's tables and every count in its prose to `paper/tex/generated_v9/`, with the totals in
+`scorecards/v9/totals.json`. Change a code and rerun it to see how the counts move.
+
+```bash
+uv run --no-project --with pyyaml python tools/render_v9.py
+```
 
 ## The lattice
 
@@ -141,7 +153,7 @@ about the world the evaluation ran in.
 ## Gating an Inspect run
 
 ```bash
-uv tool install "evaluation-warrant[inspect]"
+uv tool install "evaluation-warrant[inspect] @ git+https://github.com/elliottower/evaluation-warrant"
 export EVALUATION_WARRANT_GATE=attestations
 inspect eval your_task.py --model ...
 ```
@@ -193,7 +205,7 @@ checked and attested first.
 ## Development
 
 ```bash
-uv run --with pydantic --with pyyaml --with pytest python -m pytest tests/
+uv run --with inspect-ai --with pytest --with pytest-asyncio python -m pytest tests/
 ```
 
 ## License

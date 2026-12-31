@@ -1,5 +1,5 @@
 {
-  "name": "decision-scope",
+  "name": "evaluation-warrant",
   "owner": {
     "name": "Elliot Tower"
   },
@@ -9,7 +9,7 @@
   },
   "plugins": [
     {
-      "name": "decision-scope",
+      "name": "evaluation-warrant",
       "source": "./plugin",
       "strict": false
     }

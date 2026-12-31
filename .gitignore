@@ -8,5 +8,6 @@ uv.lock
 dist/
 .venv-gate/
 .DS_Store
+paper/tex/generated_v9/
 .coverage
 dist/

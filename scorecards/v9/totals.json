@@ -1,0 +1,80 @@
+{
+  "source": "scorecards/v9/units.yaml",
+  "units": [
+    "openai",
+    "metr",
+    "iasr",
+    "mythos",
+    "aisi"
+  ],
+  "declare": {
+    "cells": 30,
+    "codes": {
+      "P": 8,
+      "S": 22
+    }
+  },
+  "check": {
+    "cells": 30,
+    "codes": {
+      "A": 5,
+      "U": 11,
+      "r+": 3,
+      "r-": 1,
+      "r~": 10
+    },
+    "documented": 14,
+    "documented_report": 14,
+    "documented_executable": 0,
+    "outcome_held": 3,
+    "outcome_failed": 1,
+    "outcome_mixed": 10,
+    "outcome_unresolved": 0,
+    "absent_inputs_public": 5,
+    "unobservable": 11,
+    "blocked": 0,
+    "not_applicable": 0
+  },
+  "verify": {
+    "cells": 30,
+    "codes": {
+      "U": 22,
+      "r+": 1,
+      "r-": 4,
+      "r?": 2,
+      "r~": 1
+    },
+    "documented": 8,
+    "documented_report": 8,
+    "documented_executable": 0,
+    "outcome_held": 1,
+    "outcome_failed": 4,
+    "outcome_mixed": 1,
+    "outcome_unresolved": 2,
+    "absent_inputs_public": 0,
+    "unobservable": 22,
+    "blocked": 0,
+    "not_applicable": 0
+  },
+  "comparisons": {
+    "cells": 60,
+    "documented": 22,
+    "documented_report": 22,
+    "documented_executable": 0,
+    "outcome_held": 4,
+    "outcome_failed": 5,
+    "outcome_mixed": 11,
+    "outcome_unresolved": 2,
+    "absent_inputs_public": 5,
+    "unobservable": 33,
+    "blocked": 0,
+    "not_applicable": 0
+  },
+  "absent_by_unit": {
+    "openai": 0,
+    "metr": 0,
+    "iasr": 5,
+    "mythos": 0,
+    "aisi": 0
+  }
+}
