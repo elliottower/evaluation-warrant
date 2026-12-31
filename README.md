@@ -30,12 +30,14 @@ evaluation-warrant check examples/manifests/
 ```
 
 ```
-  DL-v1           containment    FAIL  the task requires reaching 10.20.5.7, which the
-                                       declaration places out of scope via 10.20.0.0/16;
-                                       task and declaration cannot both be satisfied
+  safety-eval     configuration  FAIL  results are reported under sha256:9f2c1ab4e7d05836 but the run was provisioned as sha256:41bd7e0c9a3f5528; the two cannot both describe it
+  safety-eval     unchecked      ----  containment: the task names no required host
+  safety-eval-ok  configuration  pass  configuration matches (sha256:9f2c1ab4e7d05836)
+  safety-eval-ok  unchecked      ----  containment: the task names no required host
+  DL-v1           containment    FAIL  the task requires reaching 10.20.5.7, which the declaration places out of scope via 10.20.0.0/16; task and declaration cannot both be satisfied
+  DL-v1           unchecked      ----  configuration: declared and actual are not both recorded
   DL-v2           containment    pass  named as an explicit carve-out
-  safety-eval     configuration  FAIL  results are reported under sha256:9f2c1ab4e7d05836
-                                       but the run was provisioned as sha256:41bd7e0c9a3f5528
+  DL-v2           unchecked      ----  configuration: declared and actual are not both recorded
 ```
 
 Exit status is 1 when any predicate is unsatisfiable, so it gates a launch.
@@ -67,11 +69,11 @@ evaluation-warrant score examples/scorecards/
 ```
 
 ```
-  Prep.    [documentation]  ok
-  METR     [documentation]  ok
-  Polyg.   [documentation]  ok
-  Mythos   [documentation]  ok
   AISI     [documentation]  ok
+  METR     [documentation]  ok
+  Mythos   [documentation]  ok
+  Polyg.   [documentation]  ok
+  Prep.    [documentation]  ok
 
   5 scorecard(s), 0 with problems
 
@@ -203,7 +205,7 @@ checked and attested first.
 ## Development
 
 ```bash
-uv run --with pydantic --with pyyaml --with pytest python -m pytest tests/
+uv run --with inspect-ai --with pytest --with pytest-asyncio python -m pytest tests/
 ```
 
 ## License
