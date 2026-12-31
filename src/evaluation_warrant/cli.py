@@ -116,7 +116,7 @@ def cmd_score(paths: list[str], as_json: bool) -> int:
     files = resolve(paths)
     if any(is_units_file(p) for p in files):
         if len(files) > 1:
-            raise EvaluationWarrantError("score the paper's audit file on its own, not with scorecards")
+            raise EvaluationWarrantError("score the paper's audit file on its own, with no other file")
         return cmd_score_units(files[0], as_json)
     cards = [load_scorecard(p) for p in files]
     problems = {card.short: audit(card) for card in cards}

@@ -107,5 +107,22 @@ def test_score_exits_nonzero_when_the_blocking_rule_is_broken(tmp_path, capsys):
     assert "expected 'B'" in capsys.readouterr().out
 
 
-def test_the_papers_file_is_not_scored_together_with_scorecards():
+def test_the_papers_file_is_not_scored_together_with_scorecards(capsys):
     assert main(["score", str(UNITS), str(ROOT / "examples" / "scorecards" / "aisi.yaml")]) == 2
+    assert "on its own" in capsys.readouterr().out
+
+
+def test_executable_blocked_and_inapplicable_cells_are_counted_and_shown(tmp_path, capsys):
+    u = unit(
+        referent={"declare": "N", "check": "B", "verify": "B"},
+        population={"check": "x+", "verify": "NA"},
+    )
+    t = tally([u])["comparisons"]
+    assert (t["documented"], t["documented_executable"], t["outcome_held"]) == (1, 1, 1)
+    assert (t["blocked"], t["not_applicable"], t["unobservable"]) == (2, 1, 8)
+    assert main(["score", str(write_units(tmp_path / "units.yaml", [u.model_dump()]))]) == 0
+    lines = capsys.readouterr().out.splitlines()
+    header = next(line for line in lines if line.strip().startswith("Comparison"))
+    assert header.split()[-2:] == ["Blocked", "N/A"]
+    both = next(line for line in lines if line.strip().startswith("Both"))
+    assert both.split()[-2:] == ["2", "1"]

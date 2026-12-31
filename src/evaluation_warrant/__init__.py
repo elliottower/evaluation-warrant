@@ -32,7 +32,7 @@ from .models import (
 )
 from .render import matrix
 from .score import audit, totals
-from .units import Unit, UnitCell, load_units, tally
+from .units import Unit, UnitCell, blocked_problems, load_units, tally
 
 # Read from the installed distribution so the version lives in pyproject.toml
 # alone. Hardcoding it here once let a release report the version before it.
@@ -58,6 +58,7 @@ __all__ = [
     "UnitCell",
     "UnitsFileError",
     "audit",
+    "blocked_problems",
     "check_configuration",
     "check_host",
     "check_manifest",

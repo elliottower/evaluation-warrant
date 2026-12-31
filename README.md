@@ -138,8 +138,9 @@ named without the rule that decides membership) or not stated (`N`). Each compar
 whether it is documented, whether in prose (`r`) or as an executable record (`x`), and what
 it found: held, failed, mixed or unresolved (`+ - ~ ?`). An undocumented comparison is `A` when
 every input it needs was public and `U` when one was not. `B` belongs exactly where a
-declaration is `N`, and `score` enforces that in both directions. `load_units` and `tally` do
-the same from Python.
+declaration is `N`, and `score` enforces that in both directions. From Python, `load_units`
+reads the file, `blocked_problems` checks the rule for one unit, and `tally` recomputes the
+counts.
 
 ## The lattice
 

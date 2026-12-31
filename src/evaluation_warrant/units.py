@@ -208,7 +208,11 @@ def _comparison_totals(codes: Counter[str]) -> dict[str, int]:
 
 
 def tally(units: list[Unit]) -> dict[str, Any]:
-    """Recompute the counts the paper reports, in the layout of ``scorecards/v9/totals.json``."""
+    """Recompute the counts the paper reports, in the layout of ``scorecards/v9/totals.json``.
+
+    The counts do not check the blocking rule; :func:`blocked_problems` does, and
+    ``tools/render_v9.py`` refuses a file that breaks it.
+    """
     declare = Counter(u.cells[d].declare for u in units for d in DIMENSIONS)
     out: dict[str, Any] = {
         "units": [u.id for u in units],
