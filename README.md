@@ -95,6 +95,9 @@ requires `N/R` below it, and `N/R` is refused wherever the declaration did not f
 `evaluation-warrant table` emits the same matrix as a LaTeX tabular, with the satisfied counts
 recomputed from the cells rather than written by hand.
 
+These example scorecards use the lattice's statuses. The paper's audit codes its claims with
+finer codes, in one file, described next.
+
 ## The paper's audit
 
 The audit the paper reports is `scorecards/v9/units.yaml`: five claims, six dimensions, the
@@ -105,6 +108,38 @@ the paper's tables and every count in its prose to `paper/tex/generated_v9/`, wi
 ```bash
 uv run --no-project --with pyyaml python tools/render_v9.py
 ```
+
+`score` reads the same file and recomputes the counts without writing anything:
+
+```bash
+evaluation-warrant score scorecards/v9/units.yaml
+```
+
+```
+  OpenAI   ok
+  METR     ok
+  IASR     ok
+  Mythos   ok
+  Count    ok
+
+  5 unit(s), 0 with problems
+
+  Declaration    30 cells: 22 stated, 8 partial
+
+  Comparison      Cells  Documented  Executable  Held  Failed  Mixed  Unres.  Inputs public  Unobs.
+  -------------------------------------------------------------------------------------------------
+  Consistency        30          14           0     3       1     10       0              5      11
+  Transport          30           8           0     1       4      1       2              0      22
+  Both               60          22           0     4       5     11       2              5      33
+```
+
+The paper's codes are finer than a scorecard's. A declaration is stated (`S`), partial (`P`,
+named without the rule that decides membership) or not stated (`N`). Each comparison records
+whether it is documented, whether in prose (`r`) or as an executable record (`x`), and what
+it found: held, failed, mixed or unresolved (`+ - ~ ?`). An undocumented comparison is `A` when
+every input it needs was public and `U` when one was not. `B` belongs exactly where a
+declaration is `N`, and `score` enforces that in both directions. `load_units` and `tally` do
+the same from Python.
 
 ## The lattice
 

@@ -14,6 +14,10 @@ class CardFileError(EvaluationWarrantError):
     """A scorecard file could not be read, parsed, or validated."""
 
 
+class UnitsFileError(EvaluationWarrantError):
+    """The paper's audit file could not be read, parsed, or validated."""
+
+
 class ManifestFileError(EvaluationWarrantError):
     """A run manifest could not be read, parsed, or validated."""
 

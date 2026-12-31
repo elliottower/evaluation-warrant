@@ -1,8 +1,9 @@
 name: Publish to PyPI
 
+# Run by hand. The package installs from GitHub, and a release here should not
+# publish to PyPI as a side effect.
 on:
-  release:
-    types: [published]
+  workflow_dispatch:
 
 jobs:
   publish:
