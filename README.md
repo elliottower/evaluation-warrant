@@ -97,8 +97,8 @@ recomputed from the cells rather than written by hand.
 
 ## The paper's audit
 
-The audit the paper reports is `scorecards/v9/units.yaml`: five claims, six dimensions, and for
-each cell its code and the passage it rests on. `tools/render_v9.py` checks the codes and writes
+The audit the paper reports is `scorecards/v9/units.yaml`: five claims, six dimensions, the
+three codes for each dimension, and a note on the record behind them. `tools/render_v9.py` checks the codes and writes
 the paper's tables and every count in its prose to `paper/tex/generated_v9/`, with the totals in
 `scorecards/v9/totals.json`. Change a code and rerun it to see how the counts move.
 
